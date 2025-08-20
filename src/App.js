@@ -1,10 +1,12 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
-import { Container, AppBar, Toolbar, Typography } from '@mui/material';
-import ProductList from './components/ProductList';
-import ProductDetails from './components/ProductDetails';
+import { Container, AppBar, Toolbar, Typography, CircularProgress, Box } from '@mui/material';
+
+// ✅ Lazy load components
+const ProductList = lazy(() => import('./components/ProductList'));
+const ProductDetails = lazy(() => import('./components/ProductDetails'));
 
 const theme = createTheme({
   palette: {
@@ -41,10 +43,19 @@ function App() {
           </Toolbar>
         </AppBar>
         <Container maxWidth="xl">
-          <Routes>
-            <Route path="/" element={<ProductList />} />
-            <Route path="/product/:id" element={<ProductDetails />} />
-          </Routes>
+          {/* ✅ Wrap lazy components with Suspense */}
+          <Suspense
+            fallback={
+              <Box sx={{ display: 'flex', justifyContent: 'center', mt: 5 }}>
+                <CircularProgress />
+              </Box>
+            }
+          >
+            <Routes>
+              <Route path="/" element={<ProductList />} />
+              <Route path="/product/:id" element={<ProductDetails />} />
+            </Routes>
+          </Suspense>
         </Container>
       </Router>
     </ThemeProvider>

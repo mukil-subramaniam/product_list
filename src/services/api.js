@@ -5,7 +5,7 @@ const API_BASE_URL = 'https://catalog-management-system-dev-ak3ogf6zea-uc.a.run.
 // Create axios instance with default config
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 100000,
+  timeout: 10000,
 });
 
 // Add request interceptor for logging

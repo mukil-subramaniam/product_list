@@ -25,11 +25,10 @@ import {
 import {
   ArrowBack as ArrowBackIcon,
   ShoppingCart as ShoppingCartIcon,
-  Favorite as FavoriteIcon,
-  Share as ShareIcon,
-  Star as StarIcon,
 } from '@mui/icons-material';
 import { productApi } from '../services/api';
+import StarIcon from '@mui/icons-material/Star';
+
 
 const ProductDetails = () => {
   const { id } = useParams();
@@ -291,35 +290,6 @@ const ProductDetails = () => {
               >
                 Add to Cart
               </Button>
-              <Stack 
-                direction="row" 
-                spacing={1} 
-                sx={{ 
-                  justifyContent: isSmallScreen ? 'space-between' : 'flex-start',
-                  width: isSmallScreen ? '100%' : 'auto'
-                }}
-              >
-                <IconButton 
-                  color="primary" 
-                  size={isSmallScreen ? "medium" : "large"}
-                  sx={{ 
-                    border: isSmallScreen ? '1px solid' : 'none',
-                    borderColor: 'divider'
-                  }}
-                >
-                  <FavoriteIcon fontSize={isSmallScreen ? "small" : "medium"} />
-                </IconButton>
-                <IconButton 
-                  color="primary" 
-                  size={isSmallScreen ? "medium" : "large"}
-                  sx={{ 
-                    border: isSmallScreen ? '1px solid' : 'none',
-                    borderColor: 'divider'
-                  }}
-                >
-                  <ShareIcon fontSize={isSmallScreen ? "small" : "medium"} />
-                </IconButton>
-              </Stack>
             </Stack>
 
             {/* Description */}
