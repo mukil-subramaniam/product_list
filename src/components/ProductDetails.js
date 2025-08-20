@@ -47,8 +47,7 @@ const ProductDetails = () => {
       setError(null);
       
       try {
-        // Since the API doesn't have individual product endpoints,
-        // we'll search for the product by ID across all products
+      
         const response = await productApi.getProducts({ pageSize: 100 });
         const foundProduct = response.data.find(p => p.id === id || p.gtin === id);
         
@@ -70,7 +69,7 @@ const ProductDetails = () => {
   }, [id]);
 
   const handleGoBack = () => {
-    navigate(-1); // Go back to previous page
+    navigate(-1); 
   };
 
   if (loading) {
@@ -122,7 +121,7 @@ const ProductDetails = () => {
 
   return (
     <Container maxWidth="lg" sx={{ py: isSmallScreen ? 1 : 2 }}>
-      {/* Floating Back Button for Mobile */}
+    
       {isSmallScreen && (
         <Fab
           color="primary"
@@ -140,7 +139,7 @@ const ProductDetails = () => {
         </Fab>
       )}
 
-      {/* Breadcrumbs */}
+    
       <Breadcrumbs sx={{ mb: isSmallScreen ? 1 : 2 }}>
         <Link
           component="button"
@@ -167,7 +166,7 @@ const ProductDetails = () => {
         </Typography>
       </Breadcrumbs>
 
-      {/* Back Button for Desktop */}
+      
       {!isSmallScreen && (
         <Button
           startIcon={<ArrowBackIcon />}
@@ -180,7 +179,7 @@ const ProductDetails = () => {
       )}
 
       <Grid container spacing={isSmallScreen ? 2 : 4}>
-        {/* Product Image */}
+        
         <Grid item xs={12} md={6}>
           <Card sx={{ 
             height: '100%', 
@@ -205,10 +204,10 @@ const ProductDetails = () => {
           </Card>
         </Grid>
 
-        {/* Product Information */}
+      
         <Grid item xs={12} md={6}>
           <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
-            {/* Product Name */}
+            
             <Typography 
               variant={isSmallScreen ? "h5" : "h4"} 
               component="h1" 
@@ -221,7 +220,7 @@ const ProductDetails = () => {
               {product.name || 'Product Name'}
             </Typography>
 
-            {/* Category */}
+           
             {product.category && (
               <Box sx={{ mb: 2 }}>
                 <Chip 
@@ -233,7 +232,7 @@ const ProductDetails = () => {
               </Box>
             )}
 
-            {/* Price */}
+           
             <Typography 
               variant={isSmallScreen ? "h4" : "h3"} 
               color="primary" 
@@ -246,7 +245,7 @@ const ProductDetails = () => {
               ₹{product.price ? Number(product.price).toFixed(2) : product.mrp?.mrp ? Number(product.mrp.mrp).toFixed(2) : 'N/A'}
             </Typography>
 
-            {/* Rating */}
+            
             {product.rating && (
               <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
                 <StarIcon color="warning" fontSize={isSmallScreen ? "small" : "medium"} />
@@ -272,7 +271,7 @@ const ProductDetails = () => {
               </Box>
             )}
 
-            {/* Action Buttons */}
+           
             <Stack 
               direction={isSmallScreen ? "column" : "row"} 
               spacing={isSmallScreen ? 1 : 2} 
@@ -292,7 +291,7 @@ const ProductDetails = () => {
               </Button>
             </Stack>
 
-            {/* Description */}
+           
             {product.description && (
               <Paper sx={{ 
                 p: isSmallScreen ? 1.5 : 2, 
@@ -323,7 +322,7 @@ const ProductDetails = () => {
         </Grid>
       </Grid>
 
-      {/* Additional Product Details */}
+    
       <Box sx={{ mt: isSmallScreen ? 2 : 4 }}>
         <Paper sx={{ 
           p: isSmallScreen ? 2 : 3,

@@ -44,30 +44,30 @@ const ProductList = () => {
   const isSmallScreen = useMediaQuery(theme.breakpoints.down("md"))
   const isExtraSmall = useMediaQuery(theme.breakpoints.down("sm"))
 
-  // State management
+
   const [products, setProducts] = useState([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
   const [totalRows, setTotalRows] = useState(0)
 
-  // DataGrid states
+  
   const [paginationModel, setPaginationModel] = useState({
     page: 0,
     pageSize: isExtraSmall ? 10 : 20,
   })
   const [sortModel, setSortModel] = useState([])
 
-  // Enhanced search states
+ 
   const [search, setSearch] = useState("")
   const [debouncedSearch, setDebouncedSearch] = useState("")
   const [category, setCategory] = useState("")
   const [categories, setCategories] = useState([])
   const [searchLoading, setSearchLoading] = useState(false)
 
-  // Price sort state
+ 
   const [priceSort, setPriceSort] = useState("")
 
-  // Debounce search input
+  
   useEffect(() => {
     const timer = setTimeout(() => {
       setDebouncedSearch(search)
@@ -75,7 +75,7 @@ const ProductList = () => {
     return () => clearTimeout(timer)
   }, [search])
 
-  // Fetch products
+
   const fetchProducts = useCallback(async () => {
     setLoading(true)
     setError(null)
@@ -164,7 +164,7 @@ const ProductList = () => {
     fetchProducts()
   }, [fetchProducts])
 
-  // Fetch categories
+ 
   useEffect(() => {
     const fetchCategories = async () => {
       try {
@@ -436,7 +436,7 @@ const ProductList = () => {
             </Slide>
           )}
 
-          {/* Filters and Search */}
+       
           <Slide direction="up" in timeout={600}>
             <Paper
               elevation={2}
@@ -454,7 +454,7 @@ const ProductList = () => {
               }}
             >
               <Grid container spacing={{ xs: 2, md: 3 }} alignItems="flex-end">
-                {/* Search */}
+              
                 <Grid item xs={12} md={5}>
                   <form onSubmit={handleSearchSubmit}>
                     <TextField
@@ -489,7 +489,7 @@ const ProductList = () => {
                   </form>
                 </Grid>
 
-                {/* Category */}
+              
                 <Grid item xs={12} md={3}>
                   <FormControl variant="outlined" fullWidth>
                     <InputLabel>Category</InputLabel>
@@ -519,7 +519,7 @@ const ProductList = () => {
                   </FormControl>
                 </Grid>
 
-                {/* Price Sort */}
+                
                 <Grid item xs={12} md={2}>
                   <Button
                     fullWidth
@@ -543,7 +543,7 @@ const ProductList = () => {
                   </Button>
                 </Grid>
 
-                {/* Clear All */}
+               
                 <Grid item xs={12} md={2}>
                   <Fade in={activeFiltersCount > 0}>
                     <Button
@@ -610,7 +610,7 @@ const ProductList = () => {
             </Paper>
           </Slide>
 
-          {/* DataGrid */}
+         
           <Slide direction="up" in timeout={800}>
             <Paper
               elevation={3}

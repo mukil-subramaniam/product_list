@@ -4,7 +4,6 @@ import { ThemeProvider, createTheme } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
 import { Container, AppBar, Toolbar, Typography, CircularProgress, Box } from '@mui/material';
 
-// ✅ Lazy load components
 const ProductList = lazy(() => import('./components/ProductList'));
 const ProductDetails = lazy(() => import('./components/ProductDetails'));
 
@@ -43,7 +42,7 @@ function App() {
           </Toolbar>
         </AppBar>
         <Container maxWidth="xl">
-          {/* ✅ Wrap lazy components with Suspense */}
+          
           <Suspense
             fallback={
               <Box sx={{ display: 'flex', justifyContent: 'center', mt: 5 }}>
